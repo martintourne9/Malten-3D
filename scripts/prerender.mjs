@@ -45,9 +45,24 @@ for (const page of pages) {
   }
   html = replaceRequired(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${origin + page.path}" />`)
   if (page.product) {
-    const { image, alt } = page.product
+    const { name, image, alt, priceUyu } = page.product
     const shareImage = '<meta property="og:image" content="' + escapeHtml(origin + image) + '" /><meta property="og:image:alt" content="' + escapeHtml(alt) + '" />'
-    html = replaceRequired(html, '</head>', shareImage + '</head>')
+    const productData = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name,
+      description: page.description,
+      image: [origin + image],
+      brand: { '@type': 'Brand', name: 'Malten 3D Lab' },
+      offers: {
+        '@type': 'Offer',
+        url: origin + page.path,
+        price: priceUyu,
+        priceCurrency: 'UYU',
+      },
+    }
+    const productMarkup = '<script type="application/ld+json">' + JSON.stringify(productData).replaceAll('<', '\\u003c') + '</script>'
+    html = replaceRequired(html, '</head>', shareImage + productMarkup + '</head>')
   }
   await writeFile(new URL(`../dist/${page.file}`, import.meta.url), html)
   console.log(`Prerendered ${page.path} → ${page.file}`)
