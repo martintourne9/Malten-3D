@@ -1,5 +1,7 @@
 import Header from './Header'
 import Catalog from './Catalog'
+import ChristmasProductPage from './ChristmasProductPage'
+import { christmasIdFromPath, christmasPagePath } from './data/christmasPages'
 import Icon from './Icon'
 import { products } from './data/products'
 import { recordWhatsappClick } from './analytics'
@@ -29,11 +31,12 @@ function ProductImage({ id, eager = false, className }) {
 }
 export default function App({ pathname = typeof window === 'undefined' ? '/' : window.location.pathname }) {
   const isCatalog = /^\/productos\/?$/.test(pathname)
+  const christmasId = christmasIdFromPath(pathname)
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Header isCatalog={isCatalog} />
     <main onClick={recordWhatsappClick} id="contenido" className={isCatalog ? 'catalog-page' : undefined}>
-      {isCatalog ? <Catalog /> : <>
+      {isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : <>
         <section id="inicio" className="hero home-hero section-wrap">
           <div className="hero-layout">
             <div className="hero-copy">
@@ -46,7 +49,7 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
             </div>
             <div className="hero-mosaic" aria-label="Una muestra de los productos de Malten">
               <a href="/productos?producto=lampara-espiral" className="mosaic-tall"><ProductImage id="lampara-espiral" eager /><span>Para tus espacios</span></a>
-              <a href="/productos?producto=maceta-dorada"><ProductImage id="maceta-dorada" /><span>Para regalar</span></a>
+              <a href={christmasPagePath('gnomo-navideno')}><ProductImage id="gnomo-navideno" /><span>Para regalar</span></a>
               <a href="/productos?producto=soporte-celular"><ProductImage id="soporte-celular" /><span>Para el día a día</span></a>
             </div>
           </div>

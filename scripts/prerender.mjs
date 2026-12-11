@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { build } from 'vite'
 import { products } from '../src/data/products.js'
+import { christmasPages, christmasPagePath } from '../src/data/christmasPages.js'
 
 await build({
   publicDir: false,
@@ -29,6 +30,12 @@ function replaceRequired(html, pattern, replacement) {
   return html.replace(pattern, () => replacement)
 }
 
+await mkdir(new URL('../dist/fichas/', import.meta.url), { recursive: true })
+for (const product of products.filter(item => christmasPagePath(item.id))) {
+  const path = christmasPagePath(product.id)
+  pages.push({ path, file: path.slice(1), title: product.name + ' impreso en 3D | Malten 3D Lab', description: christmasPages[product.id].description, product })
+}
+
 for (const page of pages) {
   let html = replaceRequired(template, '<!--app-html-->', render(page.path))
   html = replaceRequired(html, /<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
@@ -37,6 +44,11 @@ for (const page of pages) {
     html = replaceRequired(html, new RegExp(`<meta property="${property}" content="[^"]*"\\s*\\/>`), `<meta property="${property}" content="${value}" />`)
   }
   html = replaceRequired(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${origin + page.path}" />`)
+  if (page.product) {
+    const { image, alt } = page.product
+    const shareImage = '<meta property="og:image" content="' + escapeHtml(origin + image) + '" /><meta property="og:image:alt" content="' + escapeHtml(alt) + '" />'
+    html = replaceRequired(html, '</head>', shareImage + '</head>')
+  }
   await writeFile(new URL(`../dist/${page.file}`, import.meta.url), html)
   console.log(`Prerendered ${page.path} → ${page.file}`)
 }
@@ -50,6 +62,7 @@ const catalogHtml = await readFile(new URL('../dist/productos.html', import.meta
 const directory = new URL('../dist/fichas/', import.meta.url)
 await mkdir(directory, { recursive: true })
 for (const product of products) {
+  if (christmasPagePath(product.id)) continue
   const target = '/productos?producto=' + encodeURIComponent(product.id)
   const shareUrl = origin + '/fichas/' + product.id + '.html'
   const title = escapeHtml(product.name + ' · Malten 3D Lab')
