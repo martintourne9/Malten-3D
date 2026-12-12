@@ -281,13 +281,6 @@ export const products = [
         "imageHeight": 627
       },
       {
-        "image": "/images/catalogo/llavero-circular.webp",
-        "galleryLabel": "Ver modelo circular",
-        "alt": "Vista individual del llavero circular en blanco y negro",
-        "imageWidth": 627,
-        "imageHeight": 627
-      },
-      {
         "image": "/images/catalogo/llavero-copa.webp",
         "galleryLabel": "Ver modelo copa",
         "alt": "Vista individual del llavero con copa celeste",
