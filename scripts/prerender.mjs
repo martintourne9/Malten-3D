@@ -83,8 +83,11 @@ for (const product of products) {
   const title = escapeHtml(product.name + ' · Malten 3D Lab')
   const price = product.priceUyu == null ? '' : '$' + product.priceUyu.toLocaleString('es-UY') + ' UYU. '
   const description = escapeHtml(price + product.description)
-  const imageTags = product.image
-    ? '<meta property="og:image" content="' + escapeHtml(origin + product.image) + '" /><meta property="og:image:alt" content="' + escapeHtml(product.alt) + '" />'
+  const sharePhoto = (product.id === 'llaveros'
+    ? product.galleryPhotos?.find(photo => photo.image === '/images/catalogo/llaveros-variedad.webp')
+    : undefined) ?? product
+  const imageTags = sharePhoto.image
+    ? '<meta property="og:image" content="' + escapeHtml(origin + sharePhoto.image) + '" /><meta property="og:image:alt" content="' + escapeHtml(sharePhoto.alt) + '" />'
     : ''
   let html = replaceRequired(catalogHtml, /<title>[^<]*<\/title>/, '<title>' + title + '</title>')
   for (const [selector, value] of [
