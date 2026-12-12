@@ -93,7 +93,7 @@ export const products = [
     "alt": "Lámpara espiral de Malten 3D Lab",
     "imageWidth": 1080,
     "imageHeight": 1440,
-    "dimensions": null,
+    "dimensions": "Aprox. 18 cm de alto y 10 cm de diámetro en la base.",
     "priceUyu": 1300,
     "sourceUrl": "https://www.instagram.com/malten3dlab/p/DNg30EwSFkY/"
   },
@@ -193,7 +193,7 @@ export const products = [
     "id": "macetas-suculentas",
     "category": "decoracion",
     "name": "Macetas para suculentas",
-    "description": "Macetas de líneas simples con plato circular. La foto reúne varias versiones de color del mismo modelo.",
+    "description": "Macetas de líneas simples con plato circular. La foto reúne varias versiones de color del mismo modelo. El precio es por unidad. Para compras al por mayor, consultá por WhatsApp.",
     "image": "/images/catalogo/macetas-suculentas-1280.webp",
     "imageSmall": "/images/catalogo/macetas-suculentas-640.webp",
     "alt": "Macetas para suculentas de Malten 3D Lab",
