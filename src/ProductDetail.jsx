@@ -40,6 +40,14 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
       ].join('\n')
     : `Hola, Malten. Me interesa el producto ${product.name}. ¿Qué colores están disponibles?`
   const whatsapp = `https://wa.me/59899999101?text=${encodeURIComponent(message)}`
+  const isKeyringListing = product.id === 'llaveros'
+  const keyringQuote = isKeyringListing ? 'https://wa.me/59899999101?text=' + encodeURIComponent([
+    'Hola, Malten. Quiero cotizar un pedido de llaveros.',
+    'Diseño o logo: ',
+    'Cantidad aproximada: ',
+    'Fecha para la que los necesito: ',
+    'Si tengo un logo o foto de referencia, lo adjunto a este chat.',
+  ].join('\n')) : null
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -97,6 +105,7 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
           : 'Antes de pedir, consultá los colores disponibles por WhatsApp.'}</p>
         {product.priceUyu != null && <button type="button" className="cart-add" onClick={() => onAdd(product)}><Icon name="cart" />Agregar al carrito</button>}
         <a className="button product-whatsapp" data-product-id={product.id} data-product-name={product.name} data-category={product.category} href={whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">{isCustomDisplay ? 'Cotizar mi exhibidor' : 'Consultar este producto'}</span><Icon name="arrow-right" className="button-arrow" /></a>
+        {keyringQuote && <a className="product-detail-button" href={keyringQuote} target="_blank" rel="noopener noreferrer">Cotizar llaveros con logo o por cantidad</a>}
         <button className="product-detail-button" type="button" onClick={shareProduct}>Compartir producto</button>
         <span role="status">{shareState === 'copied' ? 'Enlace copiado.' : ''}</span>
         {shareState === 'manual' && <label>Copiá el enlace del producto
