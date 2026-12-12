@@ -8,7 +8,7 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
   const [shareState, setShareState] = useState('')
   const galleryRef = useRef(null)
   const [photoIndex, setPhotoIndex] = useState(0)
-  const photos = product.alternatePhoto ? [product, product.alternatePhoto] : [product]
+  const photos = [product, ...(product.alternatePhoto ? [product.alternatePhoto] : []), ...(product.galleryPhotos ?? [])]
   const shareUrl = new URL('/fichas/' + encodeURIComponent(product.id) + '.html', window.location.origin)
 
   async function shareProduct() {
@@ -66,11 +66,14 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
           }}>
             {photos.map(photo => <img key={photo.image} src={photo.image} alt={photo.alt} width={photo.imageWidth} height={photo.imageHeight} />)}
           </div>
-          <div className="product-gallery-dots" role="group" aria-label="Fotos del producto">
+          <div className={product.galleryPhotos ? 'product-gallery-thumbs' : 'product-gallery-dots'} role="group" aria-label="Fotos del producto">
             {photos.map((photo, index) => <button key={photo.image} type="button"
-              aria-label={`Ver foto ${index + 1} de ${photos.length}`} aria-current={index === photoIndex ? 'true' : undefined}
-              onClick={() => galleryRef.current.scrollTo({ left: index * galleryRef.current.clientWidth })} />)}
+              aria-label={photo.galleryLabel ?? `Ver foto ${index + 1} de ${photos.length}`} aria-current={index === photoIndex ? 'true' : undefined}
+              onClick={() => galleryRef.current.scrollTo({ left: index * galleryRef.current.clientWidth })}>
+              {product.galleryPhotos && <img src={photo.imageSmall ?? photo.image} alt="" width={40} height={40} />}
+            </button>)}
           </div>
+          {product.galleryNote && <p className="product-gallery-note">{product.galleryNote}</p>}
         </div> : <img src={product.image} alt={product.alt} width={product.imageWidth} height={product.imageHeight} />}
       </div>}
       <div className="product-dialog-info">

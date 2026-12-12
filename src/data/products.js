@@ -249,6 +249,52 @@ export const products = [
     "id": "llaveros",
     "category": "souvenirs",
     "name": "Llaveros",
+    "galleryLabel": "Ver foto original del catálogo",
+    "galleryNote": "Ejemplos de diseños. Las vistas individuales se separaron digitalmente de una foto grupal.",
+    "galleryPhotos": [
+      {
+        "image": "/images/catalogo/llaveros-variedad.webp",
+        "galleryLabel": "Ver foto grupal",
+        "alt": "Llaveros de distintos modelos en una foto grupal retocada",
+        "imageWidth": 960,
+        "imageHeight": 1280
+      },
+      {
+        "image": "/images/catalogo/llavero-nacional.webp",
+        "galleryLabel": "Ver modelo Nacional",
+        "alt": "Vista individual del llavero con escudo azul, blanco y rojo",
+        "imageWidth": 627,
+        "imageHeight": 627
+      },
+      {
+        "image": "/images/catalogo/llavero-honda.webp",
+        "galleryLabel": "Ver modelo Honda",
+        "alt": "Vista individual del llavero con ala roja sobre fondo negro",
+        "imageWidth": 627,
+        "imageHeight": 627
+      },
+      {
+        "image": "/images/catalogo/llavero-penarol.webp",
+        "galleryLabel": "Ver modelo Peñarol",
+        "alt": "Vista individual del llavero con escudo negro y amarillo",
+        "imageWidth": 627,
+        "imageHeight": 627
+      },
+      {
+        "image": "/images/catalogo/llavero-circular.webp",
+        "galleryLabel": "Ver modelo circular",
+        "alt": "Vista individual del llavero circular en blanco y negro",
+        "imageWidth": 627,
+        "imageHeight": 627
+      },
+      {
+        "image": "/images/catalogo/llavero-copa.webp",
+        "galleryLabel": "Ver modelo copa",
+        "alt": "Vista individual del llavero con copa celeste",
+        "imageWidth": 627,
+        "imageHeight": 627
+      }
+    ],
     "image": "/images/catalogo/cubos-sorpresa-1280.webp",
     "imageSmall": "/images/catalogo/cubos-sorpresa-640.webp",
     "alt": "Bolsa de Malten 3D Lab con cubos de colores y signos de interrogación en relieve",
