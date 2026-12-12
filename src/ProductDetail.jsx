@@ -29,7 +29,16 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
   }
 
   const category = categories.find(item => item.id === product.category)
-  const message = `Hola, Malten. Me interesa el producto ${product.name}. ¿Qué colores están disponibles?`
+  const isCustomDisplay = product.id === 'exhibidores-personalizados'
+  const message = isCustomDisplay
+    ? [
+        'Hola, Malten. Quiero cotizar un exhibidor a medida.',
+        'Producto que quiero exhibir: ',
+        'Medidas aproximadas (ancho × alto × profundidad): ',
+        'Cantidad de exhibidores: ',
+        'Fecha para la que los necesito: ',
+      ].join('\n')
+    : `Hola, Malten. Me interesa el producto ${product.name}. ¿Qué colores están disponibles?`
   const whatsapp = `https://wa.me/59899999101?text=${encodeURIComponent(message)}`
 
   useEffect(() => {
@@ -83,9 +92,11 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
         <p className="product-dialog-description">{product.description}</p>
         {product.dimensions && <p><strong>Medidas:</strong> {product.dimensions}</p>}
         {product.priceUyu != null && <p className="product-dialog-price">{new Intl.NumberFormat('es-UY', { style: 'currency', currency: 'UYU', maximumFractionDigits: 0 }).format(product.priceUyu)}</p>}
-        <p className="product-dialog-help">Antes de pedir, consultá los colores disponibles por WhatsApp.</p>
+        <p className="product-dialog-help">{isCustomDisplay
+          ? 'Contanos qué querés exhibir, las medidas aproximadas, cuántos necesitás y para cuándo. Si tenés una foto o boceto, adjuntalo por WhatsApp.'
+          : 'Antes de pedir, consultá los colores disponibles por WhatsApp.'}</p>
         {product.priceUyu != null && <button type="button" className="cart-add" onClick={() => onAdd(product)}><Icon name="cart" />Agregar al carrito</button>}
-        <a className="button product-whatsapp" data-product-id={product.id} data-product-name={product.name} data-category={product.category} href={whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Consultar este producto</span><Icon name="arrow-right" className="button-arrow" /></a>
+        <a className="button product-whatsapp" data-product-id={product.id} data-product-name={product.name} data-category={product.category} href={whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">{isCustomDisplay ? 'Cotizar mi exhibidor' : 'Consultar este producto'}</span><Icon name="arrow-right" className="button-arrow" /></a>
         <button className="product-detail-button" type="button" onClick={shareProduct}>Compartir producto</button>
         <span role="status">{shareState === 'copied' ? 'Enlace copiado.' : ''}</span>
         {shareState === 'manual' && <label>Copiá el enlace del producto
