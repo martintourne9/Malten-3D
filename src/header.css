@@ -56,11 +56,18 @@
 }
 @media (max-width: 360px) {
   .masthead { gap: .3rem; padding-inline: 10px; }
-  .masthead-tools a, .masthead-tools button { padding-inline: .45rem; }
-}
-@media (max-width: 360px) {
-  .masthead-tools a > .icon { display: none; }
   .masthead .brand { font-size: 21px; }
+  .masthead-tools a, .masthead-tools button {
+    gap: .3rem;
+    padding-inline: .45rem;
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+  .masthead-tools .icon { width: 16px; height: 16px; }
+}
+.masthead :is(a, button):focus-visible {
+  outline: 2px solid #3c5b35;
+  outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

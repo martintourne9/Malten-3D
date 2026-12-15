@@ -43,8 +43,8 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
               <p className="eyebrow"><Icon name="pin" /> Minas, Uruguay · Impresión por encargo</p>
               <h1>Impresión 3D<br />para <span>tus ideas.</span></h1>
               <p className="hero-description">Un regalo, algo para tu casa, una pieza que necesitás resolver o una idea para tu negocio. En Malten le damos forma con impresión 3D.</p>
-              <div className="hero-actions"><a className="button primary" href={generalInquiry} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Contanos tu idea</span><Icon name="arrow-right" className="button-arrow" /></a><a className="hero-catalog-link" href="/productos"><Icon name="grid" />Explorar productos <span aria-hidden="true"><Icon name="arrow-right" /></span></a></div>
-              <a className="hero-web-link" href="/#proyecto"><Icon name="code" />También creamos páginas web. Mirá nuestros trabajos<Icon name="arrow" /></a>
+              <div className="hero-actions"><a className="button primary" href={generalInquiry} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Contanos tu idea</span><Icon name="arrow" className="button-arrow" /></a><a className="hero-catalog-link" href="/productos"><Icon name="grid" />Explorar productos <span aria-hidden="true"><Icon name="arrow-right" /></span></a></div>
+              <a className="hero-web-link" href="/#proyecto"><Icon name="code" />También creamos páginas web. Mirá nuestros trabajos<Icon name="arrow-right" /></a>
               <p className="hero-delivery">Desde Minas, Lavalleja · Envíos a todo Uruguay</p>
             </div>
             <div className="hero-mosaic" aria-label="Una muestra de los productos de Malten">
@@ -63,7 +63,7 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
         <section id="proyecto" className="section-wrap web-section" aria-labelledby="web-title">
           <div className="web-service-heading">
             <div><p className="eyebrow"><Icon name="code" />Creación de páginas web</p><h2 id="web-title">Tu negocio también<br /><span>tiene lugar online.</span></h2><p>Diseñamos páginas para presentar tus servicios, catálogos digitales y herramientas que resuelven una necesidad. Definimos el contenido y las funciones según tu proyecto.</p></div>
-            <div className="web-service-action"><p>¿Necesitás una web para tu emprendimiento?</p><a className="button primary" href={whatsapp('Hola, quiero consultar por la creación de una página web para mi negocio. Me dedico a:')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Consultar por mi página web</span><Icon name="arrow-right" className="button-arrow" /></a><span>Contanos a qué te dedicás y qué necesitás mostrar.</span></div>
+            <div className="web-service-action"><p>¿Necesitás una web para tu emprendimiento?</p><a className="button primary" href={whatsapp('Hola, quiero consultar por la creación de una página web para mi negocio. Me dedico a:')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Consultar por mi página web</span><Icon name="arrow" className="button-arrow" /></a><span>Contanos a qué te dedicás y qué necesitás mostrar.</span></div>
           </div>
           <div className="web-work-heading"><h3>Proyectos que ya hicimos.</h3><p>Dos ejemplos reales para explorar lo que desarrollamos.</p></div>
           <div className="web-projects">
@@ -84,12 +84,12 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
             ['anillo-riego', 'Resolver', 'Accesorios con una función'],
             ['portalapices-trenzado', 'Organizar', 'Diseño para el día a día'],
             ['exhibidores-personalizados', 'Mostrar', 'Piezas para tu negocio'],
-          ].map(([id, label, text]) => <a href={`/productos?producto=${id}`} className="sample-item" key={id}><ProductImage id={id} /><div><span>{label}</span><h3>{text}</h3><span aria-hidden="true"><Icon name="arrow" /></span></div></a>)}</div>
+          ].map(([id, label, text]) => <a href={`/productos?producto=${id}`} className="sample-item" key={id}><ProductImage id={id} /><div><span>{label}</span><h3>{text}</h3><span aria-hidden="true"><Icon name="arrow-right" /></span></div></a>)}</div>
         </section>
         <section id="como-pedir" className="section-wrap order-section" aria-labelledby="order-title">
           <div className="section-heading"><p className="eyebrow">Del primer mensaje a tu pedido</p><h2 id="order-title">No necesitás llegar<br />con todo resuelto.</h2></div>
           <ol className="order-steps">{steps.map((step, index) => <li key={step.title}><span className="step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
-          <a className="button primary" href={generalInquiry} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Consultar por mi idea</span><Icon name="arrow-right" className="button-arrow" /></a>
+          <a className="button primary" href={generalInquiry} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Consultar por mi idea</span><Icon name="arrow" className="button-arrow" /></a>
         </section>
         <section id="instagram" className="section-wrap instagram-section" aria-labelledby="instagram-title">
           <div className="showcase-heading"><div><p className="eyebrow">Más de Malten</p><h2 id="instagram-title">Lo que compartimos<br />en Instagram.</h2></div><a className="hero-catalog-link" href={instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" />Ver @malten3dlab <span aria-hidden="true"><Icon name="arrow" /></span></a></div>
@@ -103,7 +103,7 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
         </section>
         <section id="contacto" className="section-wrap contact">
           <div><p className="eyebrow">Hablemos de tu próximo proyecto</p><h2>Tu idea puede<br /><span>empezar acá.</span></h2></div>
-          <div className="contact-copy"><p>Contanos qué necesitás. Con una foto o referencia, medidas aproximadas, cantidad y fecha podemos empezar a evaluar tu pedido.</p><a className="button primary" href={generalInquiry} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Hablar con Malten por WhatsApp</span><Icon name="arrow-right" className="button-arrow" /></a><p className="contact-note">Confirmamos viabilidad, presupuesto y plazo antes de producir. Minas, Lavalleja · Envíos a todo Uruguay.</p></div>
+          <div className="contact-copy"><p>Contanos qué necesitás. Con una foto o referencia, medidas aproximadas, cantidad y fecha podemos empezar a evaluar tu pedido.</p><a className="button primary" href={generalInquiry} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">Hablar con Malten por WhatsApp</span><Icon name="arrow" className="button-arrow" /></a><p className="contact-note">Confirmamos viabilidad, presupuesto y plazo antes de producir. Minas, Lavalleja · Envíos a todo Uruguay.</p></div>
         </section>
       </>}
     </main>
