@@ -25,7 +25,7 @@ export const categories = [
   },
   {
     "id": "souvenirs",
-    "name": "Souvenirs"
+    "name": "Llaveros"
   },
   {
     "id": "riego",
