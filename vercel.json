@@ -11,6 +11,14 @@
     {
       "source": "/productos/",
       "destination": "/productos.html"
+    },
+    {
+      "source": "/arrepentimiento",
+      "destination": "/arrepentimiento.html"
+    },
+    {
+      "source": "/arrepentimiento/",
+      "destination": "/arrepentimiento.html"
     }
   ],
   "headers": [

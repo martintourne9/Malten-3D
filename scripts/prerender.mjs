@@ -11,6 +11,7 @@ const { render } = await import('../dist-ssr/entry-server.js')
 const template = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
 const origin = 'https://malten-3-d.vercel.app'
 const pages = [
+  { path: '/arrepentimiento', file: 'arrepentimiento.html', title: 'Botón de arrepentimiento | Malten 3D Lab', description: 'Información y solicitud de arrepentimiento en compras a distancia de Malten 3D Lab.' },
   {
     path: '/', file: 'index.html',
     title: 'Malten 3D Lab | Impresión 3D y páginas web en Minas',

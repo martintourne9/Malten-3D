@@ -1,0 +1,29 @@
+.withdrawal-band{max-width:1200px;margin:auto;padding:8px clamp(16px,3vw,40px);display:flex;justify-content:flex-end;background:#edf1e6;border-bottom:1px solid #d6d9cc}
+.withdrawal-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:7px 14px;border:1px solid #7a8d66;border-radius:9px;background:#fafaf6;color:#344c2d;font-size:14px;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.withdrawal-link .icon{width:19px;height:19px;flex:none}
+.withdrawal-link:hover{background:#e3ead8}
+.withdrawal-inline{width:100%;margin-top:12px}
+.withdrawal-page{padding-top:38px;padding-bottom:70px;color:#202722}
+.withdrawal-page h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.7px;margin-top:14px;line-height:1.12}
+.withdrawal-lead{font-size:17px;line-height:1.65;color:#535b51;max-width:760px;margin:18px 0 24px}
+.withdrawal-preview{border:1px solid #d8c58b;background:#fff8e2;color:#594d2a;border-radius:8px;padding:12px 16px;font-size:14px;line-height:1.5;margin:0 0 20px}
+.withdrawal-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.withdrawal-panel{border:1px solid #d6d9cc;background:#fafaf6;border-radius:12px;padding:24px;min-width:0}
+.withdrawal-panel h2{font-size:25px;letter-spacing:-.7px;margin:0 0 12px}
+.withdrawal-panel p,.withdrawal-provider p{font-size:16px;line-height:1.62;color:#535b51;margin:12px 0}
+.withdrawal-panel h3{font-size:20px;font-weight:700;margin:24px 0 8px}
+.withdrawal-action{width:100%;justify-content:center;margin-top:12px;min-height:52px}
+.withdrawal-panel .withdrawal-hint{font-size:14px;color:#535b51;margin-bottom:0}
+.withdrawal-provider{margin-top:20px;padding:20px;background:#e9ece2;border-radius:10px;font-size:14px;line-height:1.5}
+.withdrawal-provider a{color:#344c2d;text-decoration:underline}
+.withdrawal-example{position:fixed;inset:0;margin:auto;width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:22px;border:1px solid #c8d1bd;border-radius:12px;background:#fafaf6;color:#202722;overflow:auto}
+.withdrawal-example::backdrop{background:#182216a6}
+.withdrawal-example pre{margin:18px 0;background:#edf1e6;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:16px;line-height:1.5}
+.withdrawal-example button{width:100%;cursor:pointer}
+.product-dialog-legal{padding:8px 54px 8px 12px;border-bottom:1px solid #d6d9cc;background:#fafaf6}
+.product-dialog-legal .withdrawal-link{margin:0;width:auto}
+@media(max-width:760px){
+.withdrawal-band{justify-content:stretch;padding:7px 16px}.withdrawal-band .withdrawal-link{width:100%}
+.withdrawal-page{padding-top:25px;padding-bottom:42px}.withdrawal-layout{grid-template-columns:1fr;gap:16px}.withdrawal-panel{padding:19px}.withdrawal-panel h2{font-size:23px}
+.withdrawal-lead{font-size:16px}.product-dialog-legal .withdrawal-link{padding-inline:7px;font-size:13px}.product-dialog-legal{padding-left:7px}
+}

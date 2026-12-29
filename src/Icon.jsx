@@ -1,5 +1,6 @@
 // One stroke system across navigation, services, catalog and contact actions.
 const paths = {
+  undo: <path d="M9 5 3 11l6 6M3 11h11a5 5 0 0 1 0 10" />,
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
   home: <><path d="m3 10 9-7 9 7M5 9v12h14V9" /><path d="M10 21v-7h4v7" /></>,
   steps: <><path d="M9 6h12M9 12h12M9 18h12" /><path d="m3 6 1 1 2-3m-3 8 1 1 2-3m-3 8 1 1 2-3" /></>,

@@ -2,7 +2,7 @@ import { track } from '@vercel/analytics'
 
 // Record catalogue metadata only; never include messages or contact information.
 export function recordEvent(name, data) {
-  if (!import.meta.env.PROD) return
+  if (!import.meta.env.PROD || import.meta.env.VITE_LEGAL_PREVIEW === '1') return
   try {
     track(name, data)
   } catch {

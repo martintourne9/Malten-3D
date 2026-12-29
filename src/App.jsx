@@ -1,4 +1,5 @@
 import Header from './Header'
+import Withdrawal, { WithdrawalLink, WITHDRAWAL_PATH } from './Withdrawal'
 import Catalog from './Catalog'
 import ChristmasProductPage from './ChristmasProductPage'
 import { christmasIdFromPath, christmasPagePath } from './data/christmasPages'
@@ -32,11 +33,13 @@ function ProductImage({ id, eager = false, className }) {
 export default function App({ pathname = typeof window === 'undefined' ? '/' : window.location.pathname }) {
   const isCatalog = /^\/productos\/?$/.test(pathname)
   const christmasId = christmasIdFromPath(pathname)
+  const isWithdrawal = /^\/arrepentimiento(?:\.html|\/)?$/.test(pathname)
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Header isCatalog={isCatalog} />
+    <div className="withdrawal-band"><WithdrawalLink /></div>
     <main onClick={recordWhatsappClick} id="contenido" className={isCatalog ? 'catalog-page' : undefined}>
-      {isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : <>
+      {isWithdrawal ? <Withdrawal /> : isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : <>
         <section id="inicio" className="hero home-hero section-wrap">
           <div className="hero-layout">
             <div className="hero-copy">
@@ -107,6 +110,6 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
         </section>
       </>}
     </main>
-    <footer className="section-wrap footer"><a className="brand" href="/#inicio">MALTEN<span>3D LAB</span></a><p>Minas, Uruguay</p><a href="https://printcost3d.vercel.app/calculadora-costos-impresion-3d" target="_blank" rel="noopener noreferrer">PrintCost 3D · Calculadora gratuita</a><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a></footer>
+    <footer className="section-wrap footer"><a className="brand" href="/#inicio">MALTEN<span>3D LAB</span></a><p>Minas, Uruguay</p><a href={WITHDRAWAL_PATH}>Botón de arrepentimiento</a><a href="https://printcost3d.vercel.app/calculadora-costos-impresion-3d" target="_blank" rel="noopener noreferrer">PrintCost 3D · Calculadora gratuita</a><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a></footer>
   </>
 }

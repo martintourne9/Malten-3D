@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { categories } from './data/products'
 import Icon from './Icon'
+import { WithdrawalLink } from './Withdrawal'
 
 export default function ProductDetail({ product, onDismiss, onAdd }) {
   const dialogRef = useRef(null)
@@ -75,6 +76,7 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
 
   return <dialog ref={dialogRef} className="product-dialog" aria-labelledby="product-detail-title" onClick={dismissBackdrop} onCancel={event => { event.preventDefault(); onDismiss() }}>
     <button ref={closeRef} type="button" className="product-dialog-close" aria-label="Cerrar ficha del producto" onClick={onDismiss}><Icon name="close" /></button>
+    <div className="product-dialog-legal"><WithdrawalLink compact /></div>
     <div className="product-dialog-layout" style={product.image ? undefined : { display: 'block' }}>
       {product.image && <div className="product-dialog-photo">
         {photos.length > 1 ? <div className="product-gallery">
