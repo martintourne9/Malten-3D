@@ -1,5 +1,7 @@
 // One stroke system across navigation, services, catalog and contact actions.
 const paths = {
+  search: <><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>,
+  check: <path d="m5 12 4 4L19 6"/>,
   download: <><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></>,
   share: <><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></>,
   undo: <path d="M9 5 3 11l6 6M3 11h11a5 5 0 0 1 0 10" />,

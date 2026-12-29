@@ -100,16 +100,20 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
         <p className="eyebrow">{category.name}</p>
         <h2 id="product-detail-title">{product.name}</h2>
         {product.custom && <span className="product-custom">A medida</span>}
+        <div className="catalog-detail-price-block">
+          {product.priceUyu != null ? <p className="product-dialog-price">{new Intl.NumberFormat('es-UY', { style: 'currency', currency: 'UYU', maximumFractionDigits: 0 }).format(product.priceUyu)} <small>UYU</small></p>:<p className="product-dialog-price">A cotizar</p>}
+          <small>{isKeyringListing?'Precio del llavero de catálogo. El personalizado se cotiza aparte.':isCustomDisplay?'Presupuesto según medidas y cantidad.':product.id==='macetas-suculentas'?'Precio por unidad. Consultá por mayor.':'Confirmamos disponibilidad y colores antes de cerrar el pedido.'}</small>
+        </div>
         <p className="product-dialog-description">{product.description}</p>
-        {product.dimensions && <p><strong>Medidas:</strong> {product.dimensions}</p>}
-        {product.priceUyu != null && <p className="product-dialog-price">{new Intl.NumberFormat('es-UY', { style: 'currency', currency: 'UYU', maximumFractionDigits: 0 }).format(product.priceUyu)}</p>}
-        <p className="product-dialog-help">{isCustomDisplay
-          ? 'Contanos qué querés exhibir, las medidas aproximadas, cuántos necesitás y para cuándo. Si tenés una foto o boceto, adjuntalo por WhatsApp.'
-          : 'Antes de pedir, consultá los colores disponibles por WhatsApp.'}</p>
-        {product.priceUyu != null && <button type="button" className="cart-add" onClick={() => onAdd(product)}><Icon name="cart" />Agregar al carrito</button>}
-        <a className="button product-whatsapp" data-product-id={product.id} data-product-name={product.name} data-category={product.category} href={whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">{isCustomDisplay ? 'Cotizar mi exhibidor' : 'Consultar este producto'}</span><Icon name="arrow-right" className="button-arrow" /></a>
-        {isKeyringListing && <DesignerLink />}{keyringQuote && <a className="product-detail-button" href={keyringQuote} target="_blank" rel="noopener noreferrer">Cotizar llaveros con logo o por cantidad</a>}
-        <button className="product-detail-button" type="button" onClick={shareProduct}>Compartir producto</button>
+        <div className="catalog-detail-actions">
+          {product.priceUyu != null && <button type="button" className="cart-add" onClick={() => onAdd(product)}><Icon name="cart" />{isKeyringListing?'Agregar llavero al carrito':'Agregar al carrito'}</button>}
+          {isKeyringListing&&<DesignerLink />}
+          <a className={isCustomDisplay?'button product-whatsapp':'catalog-detail-contact'} data-product-id={product.id} data-product-name={product.name} data-category={product.category} href={whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">{isCustomDisplay?'Cotizar mi exhibidor':'Consultar por WhatsApp'}</span>{isCustomDisplay&&<Icon name="arrow-right" className="button-arrow"/>}</a>
+          {keyringQuote&&<a className="catalog-detail-contact" href={keyringQuote} target="_blank" rel="noopener noreferrer"><Icon name="box"/>Cotizar llaveros por cantidad</a>}
+        </div>
+        <dl className="catalog-detail-specs"><div><dt>Medidas</dt><dd>{product.dimensions||'Consultar según modelo'}</dd></div><div><dt>Material y colores</dt><dd>Confirmar según modelo</dd></div><div><dt>Entrega</dt><dd>Retiro en Minas o envío a coordinar</dd></div></dl>
+        {isCustomDisplay&&<p className="product-dialog-help">Contanos qué querés exhibir, las medidas aproximadas, cuántos necesitás y para cuándo. Si tenés una foto o boceto, adjuntalo por WhatsApp.</p>}
+        <button className="catalog-detail-share" type="button" onClick={shareProduct}><Icon name="share"/>Compartir producto</button>
         <span role="status">{shareState === 'copied' ? 'Enlace copiado.' : ''}</span>
         {shareState === 'manual' && <label>Copiá el enlace del producto
           <input type="url" value={shareUrl.href} readOnly onFocus={event => event.target.select()} style={{ width: '100%' }} />

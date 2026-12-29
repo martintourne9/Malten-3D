@@ -32,6 +32,7 @@ function ProductImage({ id, eager = false, className }) {
   return <img className={className} src={product.imageSmall} srcSet={`${product.imageSmall} 640w, ${product.image} 1280w`} sizes="(max-width: 760px) 50vw, 28vw" alt={product.alt} width={product.imageWidth} height={product.imageHeight} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
 }
 export default function App({ pathname = typeof window === 'undefined' ? '/' : window.location.pathname }) {
+  const catalogPreview = import.meta.env.VITE_CATALOG_PREVIEW === '1'
   const isCatalog = /^\/productos\/?$/.test(pathname)
   const christmasId = christmasIdFromPath(pathname)
   const isDesigner = /^\/disena-tu-llavero(?:\.html|\/)?$/.test(pathname)
@@ -40,7 +41,8 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Header isCatalog={isCatalog} />
     <div className="withdrawal-band"><WithdrawalLink /></div>
-    <main onClick={recordWhatsappClick} id="contenido" className={isCatalog ? 'catalog-page' : undefined}>
+    {catalogPreview && <div className="catalog-preview-banner">VISTA PREVIA PRIVADA · No se envían pedidos reales</div>}
+    <main onClickCapture={catalogPreview ? event=>{const a=event.target.closest?.('a[href]');if(a&&new URL(a.href).hostname==='wa.me'){event.preventDefault();event.stopPropagation();window.alert('Simulación privada: ningún pedido se envió.')}} : undefined} onClick={recordWhatsappClick} id="contenido" className={isCatalog ? 'catalog-page' : undefined}>
       {isDesigner ? <KeyringDesigner /> : isWithdrawal ? <Withdrawal /> : isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : <>
         <section id="inicio" className="hero home-hero section-wrap">
           <div className="hero-layout">

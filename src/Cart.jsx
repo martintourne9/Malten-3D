@@ -43,7 +43,7 @@ export default function Cart({ items, total, onChange, onClose }) {
         <button className="cart-remove" type="button" aria-label={'Quitar ' + product.name} onClick={() => onChange(product.id, 0)}>Quitar</button>
       </li>)}</ul>
       <p className="cart-total" aria-live="polite" aria-atomic="true"><strong>Total de productos</strong><strong>{pesos(total)} UYU</strong></p>
-      <p>Confirmá colores, disponibilidad y costo de entrega por WhatsApp. Antes de cerrar el pedido, revisá el resumen y las condiciones de compra.</p>
+      <p className="cart-delivery-note"><Icon name="box"/> <span>El envío no está incluido. Confirmamos colores, disponibilidad y entrega por WhatsApp antes de cerrar el pedido.</span></p>
       <a className="cart-action" href={'https://wa.me/59899999101?text=' + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />Consultar pedido por WhatsApp</a>
       <button type="button" className="cart-continue" onClick={onClose}>Seguir eligiendo productos</button>
     </>}
