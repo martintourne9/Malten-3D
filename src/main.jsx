@@ -17,6 +17,6 @@ if (sharedProduct) {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-    {import.meta.env.PROD && import.meta.env.VITE_LEGAL_PREVIEW !== '1' && <Analytics />}
+    {import.meta.env.PROD && import.meta.env.VITE_LEGAL_PREVIEW !== '1' && import.meta.env.VITE_KEYRING_PREVIEW !== '1' && <Analytics />}
   </StrictMode>,
 )

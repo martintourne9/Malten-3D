@@ -19,6 +19,14 @@
     {
       "source": "/arrepentimiento/",
       "destination": "/arrepentimiento.html"
+    },
+    {
+      "source": "/disena-tu-llavero",
+      "destination": "/disena-tu-llavero.html"
+    },
+    {
+      "source": "/disena-tu-llavero/",
+      "destination": "/disena-tu-llavero.html"
     }
   ],
   "headers": [

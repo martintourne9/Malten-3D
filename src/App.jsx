@@ -1,4 +1,5 @@
 import Header from './Header'
+import KeyringDesigner from './KeyringDesigner'
 import Withdrawal, { WithdrawalLink, WITHDRAWAL_PATH } from './Withdrawal'
 import Catalog from './Catalog'
 import ChristmasProductPage from './ChristmasProductPage'
@@ -33,13 +34,14 @@ function ProductImage({ id, eager = false, className }) {
 export default function App({ pathname = typeof window === 'undefined' ? '/' : window.location.pathname }) {
   const isCatalog = /^\/productos\/?$/.test(pathname)
   const christmasId = christmasIdFromPath(pathname)
+  const isDesigner = /^\/disena-tu-llavero(?:\.html|\/)?$/.test(pathname)
   const isWithdrawal = /^\/arrepentimiento(?:\.html|\/)?$/.test(pathname)
   return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Header isCatalog={isCatalog} />
     <div className="withdrawal-band"><WithdrawalLink /></div>
     <main onClick={recordWhatsappClick} id="contenido" className={isCatalog ? 'catalog-page' : undefined}>
-      {isWithdrawal ? <Withdrawal /> : isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : <>
+      {isDesigner ? <KeyringDesigner /> : isWithdrawal ? <Withdrawal /> : isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : <>
         <section id="inicio" className="hero home-hero section-wrap">
           <div className="hero-layout">
             <div className="hero-copy">

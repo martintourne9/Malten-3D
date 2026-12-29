@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { categories } from './data/products'
 import Icon from './Icon'
 import { WithdrawalLink } from './Withdrawal'
+import { DesignerLink } from './KeyringDesigner'
 
 export default function ProductDetail({ product, onDismiss, onAdd }) {
   const dialogRef = useRef(null)
@@ -107,7 +108,7 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
           : 'Antes de pedir, consultá los colores disponibles por WhatsApp.'}</p>
         {product.priceUyu != null && <button type="button" className="cart-add" onClick={() => onAdd(product)}><Icon name="cart" />Agregar al carrito</button>}
         <a className="button product-whatsapp" data-product-id={product.id} data-product-name={product.name} data-category={product.category} href={whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span className="button-label">{isCustomDisplay ? 'Cotizar mi exhibidor' : 'Consultar este producto'}</span><Icon name="arrow-right" className="button-arrow" /></a>
-        {keyringQuote && <a className="product-detail-button" href={keyringQuote} target="_blank" rel="noopener noreferrer">Cotizar llaveros con logo o por cantidad</a>}
+        {isKeyringListing && <DesignerLink />}{keyringQuote && <a className="product-detail-button" href={keyringQuote} target="_blank" rel="noopener noreferrer">Cotizar llaveros con logo o por cantidad</a>}
         <button className="product-detail-button" type="button" onClick={shareProduct}>Compartir producto</button>
         <span role="status">{shareState === 'copied' ? 'Enlace copiado.' : ''}</span>
         {shareState === 'manual' && <label>Copiá el enlace del producto

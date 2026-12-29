@@ -11,6 +11,7 @@ const { render } = await import('../dist-ssr/entry-server.js')
 const template = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
 const origin = 'https://malten-3-d.vercel.app'
 const pages = [
+  { path: '/disena-tu-llavero', file: 'disena-tu-llavero.html', title: 'Diseñá tu llavero personalizado | Malten 3D Lab', description: 'Creá un boceto de tu llavero con nombre o logo, elegí forma y colores y consultá el presupuesto con Malten 3D Lab en Minas.' },
   { path: '/arrepentimiento', file: 'arrepentimiento.html', title: 'Botón de arrepentimiento | Malten 3D Lab', description: 'Información y solicitud de arrepentimiento en compras a distancia de Malten 3D Lab.' },
   {
     path: '/', file: 'index.html',
