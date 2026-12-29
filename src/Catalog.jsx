@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { categories, products } from './data/products'
-import { christmasPagePath } from './data/christmasPages'
+import { productPagePath } from './data/productPages'
 import Icon from './Icon'
 import Cart, { pesos } from './Cart'
 import ProductDetail from './ProductDetail'
@@ -154,7 +154,7 @@ export default function Catalog() {
       {visibleProducts.length?<div className="catalog-grid">{visibleProducts.map(product=>{
         const categoryName=categories.find(item=>item.id===product.category).name
         const seasonal=product.category==='navidad'
-        const detailsPath=christmasPagePath(product.id)
+        const detailsPath=productPagePath(product.id)
         const isKeyring=product.id==='llaveros'
         const photoCount=1+Number(Boolean(product.alternatePhoto))+(product.galleryPhotos?.length||0)
         return <article className="catalog-card" key={product.id}>
@@ -166,7 +166,7 @@ export default function Catalog() {
             <div className="catalog-card-actions">
               {product.priceUyu!=null?<button type="button" className="cart-add" onClick={()=>addProduct(product)} aria-label={'Agregar al carrito: '+product.name}><Icon name="cart"/><span>{isKeyring?'Agregar llavero':'Agregar'}</span></button>:<button type="button" className="catalog-custom-action" onClick={()=>openProduct(product)}><Icon name="message"/>Cotizar a medida</button>}
               {isKeyring&&<DesignerLink/>}
-              {detailsPath?<a className="product-detail-button" href={detailsPath} aria-label={`Ver ficha de ${product.name}`}>Ver detalles</a>:<button type="button" className="product-detail-button" onClick={()=>openProduct(product)} aria-label={`Ver ficha de ${product.name}`}>Ver detalles</button>}
+              <a className="product-detail-button" href={detailsPath} aria-label={`Ver ficha de ${product.name}`}>Ver detalles</a>
             </div>
           </div>
         </article>

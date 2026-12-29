@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { categories } from './data/products'
+import { productPagePath } from './data/productPages'
 import Icon from './Icon'
 import { WithdrawalLink } from './Withdrawal'
 import { DesignerLink } from './KeyringDesigner'
@@ -11,7 +12,7 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
   const galleryRef = useRef(null)
   const [photoIndex, setPhotoIndex] = useState(0)
   const photos = [product, ...(product.alternatePhoto ? [product.alternatePhoto] : []), ...(product.galleryPhotos ?? [])]
-  const shareUrl = new URL('/fichas/' + encodeURIComponent(product.id) + '.html', window.location.origin)
+  const shareUrl = new URL(productPagePath(product.id), window.location.origin)
 
   async function shareProduct() {
     if (navigator.share) {
@@ -113,6 +114,7 @@ export default function ProductDetail({ product, onDismiss, onAdd }) {
         </div>
         <dl className="catalog-detail-specs"><div><dt>Medidas</dt><dd>{product.dimensions||'Consultar según modelo'}</dd></div><div><dt>Material y colores</dt><dd>Confirmar según modelo</dd></div><div><dt>Entrega</dt><dd>Retiro en Minas o envío a coordinar</dd></div></dl>
         {isCustomDisplay&&<p className="product-dialog-help">Contanos qué querés exhibir, las medidas aproximadas, cuántos necesitás y para cuándo. Si tenés una foto o boceto, adjuntalo por WhatsApp.</p>}
+        <a className="catalog-detail-contact" href={productPagePath(product.id)}><Icon name="arrow-right"/>Ver ficha completa</a>
         <button className="catalog-detail-share" type="button" onClick={shareProduct}><Icon name="share"/>Compartir producto</button>
         <span role="status">{shareState === 'copied' ? 'Enlace copiado.' : ''}</span>
         {shareState === 'manual' && <label>Copiá el enlace del producto

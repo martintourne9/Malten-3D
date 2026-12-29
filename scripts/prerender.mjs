@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { build } from 'vite'
 import { products } from '../src/data/products.js'
-import { christmasPages, christmasPagePath } from '../src/data/christmasPages.js'
+import { christmasPages } from '../src/data/christmasPages.js'
+import { productPageDetails, productPagePath, productPhotos } from '../src/data/productPages.js'
 
 await build({
   publicDir: false,
@@ -33,38 +34,46 @@ function replaceRequired(html, pattern, replacement) {
 }
 
 await mkdir(new URL('../dist/fichas/', import.meta.url), { recursive: true })
-for (const product of products.filter(item => christmasPagePath(item.id))) {
-  const path = christmasPagePath(product.id)
-  pages.push({ path, file: path.slice(1), title: product.name + ' impreso en 3D | Malten 3D Lab', description: christmasPages[product.id].description, product })
+for (const product of products) {
+  const path = productPagePath(product.id)
+  const description = christmasPages[product.id]?.description ?? productPageDetails[product.id]?.meta
+  if (!description) throw new Error('Missing product page description: ' + product.id)
+  const title = product.name + ' | Impresión 3D en Minas · Malten 3D Lab'
+  pages.push({ path, file: path.slice(1), title: christmasPages[product.id] ? product.name + ' impreso en 3D | Malten 3D Lab' : title, description, product })
 }
 
 for (const page of pages) {
   let html = replaceRequired(template, '<!--app-html-->', render(page.path))
-  html = replaceRequired(html, /<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
-  html = replaceRequired(html, /<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${page.description}" />`)
+  html = replaceRequired(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
+  html = replaceRequired(html, /<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(page.description)}" />`)
   for (const [property, value] of [['og:title', page.title], ['og:description', page.description], ['og:url', origin + page.path]]) {
-    html = replaceRequired(html, new RegExp(`<meta property="${property}" content="[^"]*"\\s*\\/>`), `<meta property="${property}" content="${value}" />`)
+    html = replaceRequired(html, new RegExp(`<meta property="${property}" content="[^"]*"\\s*\\/>`), `<meta property="${property}" content="${escapeHtml(value)}" />`)
   }
   html = replaceRequired(html, /<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${origin + page.path}" />`)
   if (page.product) {
-    const { name, image, alt, priceUyu } = page.product
-    const shareImage = '<meta property="og:image" content="' + escapeHtml(origin + image) + '" /><meta property="og:image:alt" content="' + escapeHtml(alt) + '" />'
+    const { name, priceUyu } = page.product
+    const photos = productPhotos(page.product)
+    const mainPhoto = photos[0]
+    const shareImage = mainPhoto ? '<meta property="og:image" content="' + escapeHtml(origin + mainPhoto.image) + '" /><meta property="og:image:alt" content="' + escapeHtml(mainPhoto.alt) + '" />' : ''
     const productData = {
       '@context': 'https://schema.org',
-      '@type': 'Product',
+      '@type': priceUyu == null ? 'Service' : 'Product',
       name,
-      description: page.description,
-      image: [origin + image],
-      brand: { '@type': 'Brand', name: 'Malten 3D Lab' },
-      offers: {
-        '@type': 'Offer',
-        url: origin + page.path,
-        price: priceUyu,
-        priceCurrency: 'UYU',
-      },
+      description: page.product.description,
+      image: photos.map(photo => origin + photo.image),
+      ...(priceUyu == null ? { provider: { '@type': 'Organization', name: 'Malten 3D Lab' } } : {
+        brand: { '@type': 'Brand', name: 'Malten 3D Lab' },
+        offers: {
+          '@type': 'Offer',
+          url: origin + page.path,
+          price: priceUyu,
+          priceCurrency: 'UYU',
+        },
+      }),
     }
     const productMarkup = '<script type="application/ld+json">' + JSON.stringify(productData).replaceAll('<', '\\u003c') + '</script>'
     html = replaceRequired(html, '</head>', shareImage + productMarkup + '</head>')
+
   }
   await writeFile(new URL(`../dist/${page.file}`, import.meta.url), html)
   console.log(`Prerendered ${page.path} → ${page.file}`)
@@ -74,33 +83,9 @@ function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
-// Shared links must describe the item even for clients that never run JavaScript.
-const catalogHtml = await readFile(new URL('../dist/productos.html', import.meta.url), 'utf8')
-const directory = new URL('../dist/fichas/', import.meta.url)
-await mkdir(directory, { recursive: true })
-for (const product of products) {
-  if (christmasPagePath(product.id)) continue
-  const target = '/productos?producto=' + encodeURIComponent(product.id)
-  const shareUrl = origin + '/fichas/' + product.id + '.html'
-  const title = escapeHtml(product.name + ' · Malten 3D Lab')
-  const price = product.priceUyu == null ? '' : '$' + product.priceUyu.toLocaleString('es-UY') + ' UYU. '
-  const description = escapeHtml(price + product.description)
-  const sharePhoto = (product.id === 'llaveros'
-    ? product.galleryPhotos?.find(photo => photo.image === '/images/catalogo/llaveros-variedad.webp')
-    : undefined) ?? product
-  const imageTags = sharePhoto.image
-    ? '<meta property="og:image" content="' + escapeHtml(origin + sharePhoto.image) + '" /><meta property="og:image:alt" content="' + escapeHtml(sharePhoto.alt) + '" />'
-    : ''
-  let html = replaceRequired(catalogHtml, /<title>[^<]*<\/title>/, '<title>' + title + '</title>')
-  for (const [selector, value] of [
-    ['name="description"', description],
-    ['property="og:title"', title],
-    ['property="og:description"', description],
-    ['property="og:url"', escapeHtml(shareUrl)],
-  ]) {
-    html = replaceRequired(html, new RegExp('<meta ' + selector + ' content="[^"]*"\\s*\\/>'), '<meta ' + selector + ' content="' + value + '" />')
-  }
-  html = html.replace('href="' + origin + '/productos"', 'href="' + origin + target + '"')
-  html = html.replace('</head>', imageTags + '<meta name="malten-product" content="' + escapeHtml(product.id) + '" /></head>')
-  await writeFile(new URL(product.id + '.html', directory), html)
-}
+// Generate sitemap from the same route inventory used by the renderer.
+const sitemapPages = pages.filter(page => page.path !== '/arrepentimiento')
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  sitemapPages.map(page => '  <url><loc>' + origin + page.path + '</loc></url>').join('\n') +
+  '\n</urlset>\n'
+await writeFile(new URL('../dist/sitemap.xml', import.meta.url), sitemap)

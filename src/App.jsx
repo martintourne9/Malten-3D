@@ -3,6 +3,8 @@ import KeyringDesigner from './KeyringDesigner'
 import Withdrawal, { WithdrawalLink, WITHDRAWAL_PATH } from './Withdrawal'
 import Catalog from './Catalog'
 import ChristmasProductPage from './ChristmasProductPage'
+import PermanentProductPage from './PermanentProductPage'
+import { productIdFromPath } from './data/productPages'
 import { christmasIdFromPath, christmasPagePath } from './data/christmasPages'
 import Icon from './Icon'
 import { products } from './data/products'
@@ -35,6 +37,7 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
   const catalogPreview = import.meta.env.VITE_CATALOG_PREVIEW === '1'
   const isCatalog = /^\/productos\/?$/.test(pathname)
   const christmasId = christmasIdFromPath(pathname)
+  const permanentProductId = productIdFromPath(pathname)
   const isDesigner = /^\/disena-tu-llavero(?:\.html|\/)?$/.test(pathname)
   const isWithdrawal = /^\/arrepentimiento(?:\.html|\/)?$/.test(pathname)
   return <>
@@ -43,7 +46,7 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
     <div className="withdrawal-band"><WithdrawalLink /></div>
     {catalogPreview && <div className="catalog-preview-banner">VISTA PREVIA PRIVADA · No se envían pedidos reales</div>}
     <main onClickCapture={catalogPreview ? event=>{const a=event.target.closest?.('a[href]');if(a&&new URL(a.href).hostname==='wa.me'){event.preventDefault();event.stopPropagation();window.alert('Simulación privada: ningún pedido se envió.')}} : undefined} onClick={recordWhatsappClick} id="contenido" className={isCatalog ? 'catalog-page' : undefined}>
-      {isDesigner ? <KeyringDesigner /> : isWithdrawal ? <Withdrawal /> : isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : <>
+      {isDesigner ? <KeyringDesigner /> : isWithdrawal ? <Withdrawal /> : isCatalog ? <Catalog /> : christmasId ? <ChristmasProductPage id={christmasId} /> : permanentProductId ? <PermanentProductPage id={permanentProductId} /> : <>
         <section id="inicio" className="hero home-hero section-wrap">
           <div className="hero-layout">
             <div className="hero-copy">
